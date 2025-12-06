@@ -65,7 +65,7 @@
           <span class="font-bold font-Nunito cursor-pointer">CARTS</span>
           <span class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold
           w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">
-          {{ props.cartCount }}
+          {{ cart.cartCount }}
         </span>
         </button>
 
@@ -147,8 +147,10 @@
 </template>
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useCartStore } from "@/stores/cartStore";
+const cart = useCartStore();
 
-const props = defineProps<{
+defineProps<{
   cartCount: number
 }>();
 
